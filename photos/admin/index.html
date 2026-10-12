@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
     <title>Photos Admin</title>
     <link href="https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.css" rel="stylesheet">
+    <link rel="stylesheet" href="ds.css">
     <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-    <header class="toolbar">
-        <div class="toolbar-content">
-            <h1>Photos Admin</h1>
-            <div class="toolbar-actions">
-                <button id="syncButton" type="button" class="btn-sync">Sync Instagram</button>
-                <button id="previewButton" type="button" class="btn-preview">Preview Site</button>
-                <button id="publishButton" type="button" class="btn-publish">Publish</button>
-            </div>
+    <header class="topbar">
+        <h1 class="brand">Photos Admin</h1>
+        <div class="topbar-actions">
+            <button id="syncButton" type="button">Sync Instagram</button>
+            <button id="previewButton" type="button">Preview Site</button>
+            <button id="publishButton" type="button" class="btn-primary">Publish</button>
         </div>
     </header>
 
@@ -33,17 +33,17 @@
         </aside>
 
         <section class="detail">
-            <div id="emptyState" class="empty-state">Select a post</div>
+            <div id="emptyState" class="empty-state muted">Select a post</div>
             <article id="editor" class="editor" hidden>
                 <header class="editor-header">
                     <div>
                         <h2 id="postTitle"></h2>
-                        <p id="postMeta"></p>
+                        <p id="postMeta" class="muted"></p>
                     </div>
-                    <a id="postLink" href="#" target="_blank" rel="noreferrer">Open</a>
+                    <a id="postLink" class="btn" href="#" target="_blank" rel="noreferrer">Open</a>
                 </header>
 
-                <div class="caption-editor">
+                <div class="caption-editor card">
                     <label>
                         <span>Caption</span>
                         <textarea id="postCaption" autocomplete="off" placeholder="Post caption..."></textarea>
@@ -84,9 +84,9 @@
                         <div class="actions">
                             <button id="saveGeo" type="button">Save geo</button>
                             <button id="generateMap" type="button">Generate map</button>
-                            <button id="saveAndGenerate" type="button">Save + generate</button>
+                            <button id="saveAndGenerate" type="button" class="btn-primary">Save + generate</button>
                         </div>
-                        <p id="message" class="message"></p>
+                        <p id="message" class="message muted"></p>
                     </section>
 
                     <section class="preview">
@@ -98,14 +98,14 @@
         </section>
     </main>
 
-    <div id="publishModal" class="modal" hidden>
-        <div class="modal-content">
+    <div id="publishModal" class="overlay" hidden>
+        <div class="modal">
             <div class="modal-header">
                 <h2>Publish Changes</h2>
-                <button type="button" class="modal-close" id="closePublish">&times;</button>
+                <button type="button" class="modal-close btn-ghost icon-btn" aria-label="Close" id="closePublish">&times;</button>
             </div>
             <div class="modal-body">
-                <div id="gitStatus" class="git-status"></div>
+                <div id="gitStatus" class="git-status mono"></div>
                 <div class="commit-form">
                     <label>
                         <span>Commit message</span>
@@ -115,45 +115,45 @@
             </div>
             <div class="modal-footer">
                 <button type="button" id="cancelPublish" class="btn-cancel">Cancel</button>
-                <button type="button" id="confirmPublish" class="btn-confirm">Commit & Push</button>
+                <button type="button" id="confirmPublish" class="btn-confirm btn-primary">Commit & Push</button>
             </div>
         </div>
     </div>
 
-    <div id="syncResultModal" class="modal" hidden>
-        <div class="modal-content">
+    <div id="syncResultModal" class="overlay" hidden>
+        <div class="modal">
             <div class="modal-header">
                 <h2>Sync Result</h2>
-                <button type="button" class="modal-close" id="closeSyncResult">&times;</button>
+                <button type="button" class="modal-close btn-ghost icon-btn" aria-label="Close" id="closeSyncResult">&times;</button>
             </div>
             <div class="modal-body">
-                <div id="syncResultContent" style="text-align: center;"></div>
+                <div id="syncResultContent" class="sync-result"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" id="closeSyncResultBtn" class="btn-confirm">OK</button>
+                <button type="button" id="closeSyncResultBtn" class="btn-confirm btn-primary">OK</button>
             </div>
         </div>
     </div>
 
-    <div id="tokenModal" class="modal" hidden>
-        <div class="modal-content">
+    <div id="tokenModal" class="overlay" hidden>
+        <div class="modal">
             <div class="modal-header">
                 <h2>Instagram Token Required</h2>
-                <button type="button" class="modal-close" id="closeToken">&times;</button>
+                <button type="button" class="modal-close btn-ghost icon-btn" aria-label="Close" id="closeToken">&times;</button>
             </div>
             <div class="modal-body">
-                <p id="tokenError" style="color: #d32f2f; margin-bottom: 16px;"></p>
+                <p id="tokenError" class="note err"></p>
                 <label>
                     <span>Instagram Graph API Token</span>
-                    <textarea id="instaToken" placeholder="Paste your Instagram token here..." rows="4" style="font-family: monospace; font-size: 12px;"></textarea>
+                    <textarea id="instaToken" class="mono small" placeholder="Paste your Instagram token here..." rows="4"></textarea>
                 </label>
-                <p style="color: #687365; font-size: 12px; margin-top: 12px;">
-                    Get your token from <a href="https://developers.facebook.com/" target="_blank" style="color: #245a92;">Facebook Developers</a>
+                <p class="muted small">
+                    Get your token from <a href="https://developers.facebook.com/" target="_blank">Facebook Developers</a>
                 </p>
             </div>
             <div class="modal-footer">
                 <button type="button" id="cancelToken" class="btn-cancel">Cancel</button>
-                <button type="button" id="confirmToken" class="btn-confirm">Save & Retry</button>
+                <button type="button" id="confirmToken" class="btn-confirm btn-primary">Save & Retry</button>
             </div>
         </div>
     </div>

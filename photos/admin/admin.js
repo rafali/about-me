@@ -144,7 +144,7 @@ function badges(post) {
     const items = [];
     if (!post.hasCoordinates) items.push(['geo', 'warn']);
     if (!post.hasMap) items.push(['map', 'warn']);
-    if (!items.length) items.push(['ready', '']);
+    if (!items.length) items.push(['ready', 'ok']);
     return items.map(([label, cls]) => `<span class="badge ${cls}">${label}</span>`).join('');
 }
 
@@ -521,14 +521,14 @@ function showSyncResult(success, message, newPosts = 0) {
     let content = '';
     if (success) {
         content = `
-            <div style="font-size: 18px; color: #2d4a35; margin-bottom: 16px;">✓ Sync successful!</div>
-            <div style="font-size: 32px; font-weight: 700; color: #386b4e; margin: 20px 0;">${newPosts}</div>
-            <div style="color: #687365;">new posts synchronized</div>
+            <div class="sync-result-title ok">✓ Sync successful!</div>
+            <div class="sync-result-count num">${newPosts}</div>
+            <div class="muted">new posts synchronized</div>
         `;
     } else {
         content = `
-            <div style="font-size: 18px; color: #d32f2f; margin-bottom: 16px;">✗ Sync failed</div>
-            <div style="color: #687365; text-align: left; margin-top: 16px; padding: 12px; background: #ffebee; border-radius: 4px;">
+            <div class="sync-result-title err">✗ Sync failed</div>
+            <div class="sync-result-error note err">
                 ${message}
             </div>
         `;

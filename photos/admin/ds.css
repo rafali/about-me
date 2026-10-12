@@ -1,0 +1,169 @@
+/* Copie de ~/git/design-system/ds.css (df75722) : ne pas modifier ici, voir sync.sh. */
+/* design-system — base commune des pages web de Maxime (outils du NAS, admin d'about-me).
+   Source : ~/git/design-system/ds.css. Les projets en gardent une COPIE (sync.sh) : ne pas
+   modifier la copie, modifier la source puis resynchroniser.
+   Point de départ : l'app catalogue de xfiles (sombre, dense, gris bleutés, accent violet).
+   Thème : sombre par défaut ; clair si le système le demande ; forçable avec
+   <html data-theme="light|dark">. */
+
+/* ── Jetons ──────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+  --bg: #0f1014;          /* fond de page */
+  --bg2: #16171f;         /* surfaces : cartes, barres, panneaux */
+  --bg3: #1e2029;         /* champs, boutons, survol */
+  --line: #2c2f3a;        /* bordures, séparateurs */
+  --fg: #e8e9ee;          /* texte */
+  --muted: #8d93a6;       /* texte secondaire */
+  --accent: #7c6cf0;
+  --accent-hover: #6a58ec;
+  --accent-fg: #fff;      /* texte sur l'accent */
+  --accent-soft: rgba(124, 108, 240, .16);
+  --accent-line: rgba(124, 108, 240, .45);
+  --green: #34d399;
+  --red: #f87171;
+  --gold: #f0b429;
+  --blue: #60a5fa;
+  --hover: #262a31;       /* survol d'un bouton */
+  --topbar: rgba(14, 15, 17, .94);
+  --shadow: 0 6px 22px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 24px 70px rgba(0, 0, 0, .55);
+  --radius: 7px;
+  --radius-lg: 12px;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f4f5f9; --bg2: #ffffff; --bg3: #eceef4; --line: #dcdfe8;
+    --fg: #1b1d26; --muted: #5f667a;
+    --accent: #6a58ec; --accent-hover: #5845e0;
+    --accent-soft: rgba(106, 88, 236, .12); --accent-line: rgba(106, 88, 236, .45);
+    --green: #059669; --red: #dc2626; --gold: #b7791f; --blue: #2563eb;
+    --hover: #e2e5ee; --topbar: rgba(255, 255, 255, .92);
+    --shadow: 0 6px 22px rgba(20, 22, 40, .14); --shadow-lg: 0 24px 70px rgba(20, 22, 40, .22);
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f5f9; --bg2: #ffffff; --bg3: #eceef4; --line: #dcdfe8;
+  --fg: #1b1d26; --muted: #5f667a;
+  --accent: #6a58ec; --accent-hover: #5845e0;
+  --accent-soft: rgba(106, 88, 236, .12); --accent-line: rgba(106, 88, 236, .45);
+  --green: #059669; --red: #dc2626; --gold: #b7791f; --blue: #2563eb;
+  --hover: #e2e5ee; --topbar: rgba(255, 255, 255, .92);
+  --shadow: 0 6px 22px rgba(20, 22, 40, .14); --shadow-lg: 0 24px 70px rgba(20, 22, 40, .22);
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 var(--font); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 20px; margin: 0 0 .4em; }
+h2 { font-size: 16px; margin: 0 0 .6em; }
+h3 { font-size: 14px; margin: 0 0 .4em; }
+p { margin: 0 0 .7em; }
+code, kbd, .mono { font-family: var(--mono); font-size: .92em; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.num { font-variant-numeric: tabular-nums; }
+.grow { flex: 1; }
+.hidden { display: none !important; }
+.ok { color: var(--green); }
+.warn { color: var(--gold); }
+.err, .error { color: var(--red); }
+
+/* ── Champs et boutons ───────────────────────────────────────────────────── */
+input, select, textarea, button {
+  font: inherit; color: var(--fg); background: var(--bg3);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 9px;
+}
+input:focus, select:focus, textarea:focus { outline: 1px solid var(--accent); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); padding: 0; }
+button, .btn { cursor: pointer; }
+.btn { display: inline-flex; align-items: center; gap: 6px; color: var(--fg); background: var(--bg3);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 12px; }
+button:hover:not(:disabled), .btn:hover { background: var(--hover); text-decoration: none; }
+/* Un bouton désactivé doit se voir. */
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible, .btn:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.btn-primary, button.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+button.danger, .btn.danger { border-color: var(--red); color: var(--red); }
+button.danger:hover:not(:disabled), .btn.danger:hover { background: color-mix(in srgb, var(--red) 14%, transparent); }
+.btn-ghost, button.btn-ghost { background: none; border-color: transparent; color: var(--muted); }
+.btn-ghost:hover:not(:disabled) { color: var(--fg); }
+.icon-btn { width: 34px; text-align: center; padding-left: 0; padding-right: 0; }
+/* En cours : la roue remplace le libellé. */
+button.busy { position: relative; color: transparent !important; cursor: progress; opacity: 1; }
+button.busy::after { content: ''; position: absolute; inset: 0; margin: auto; width: 13px; height: 13px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--fg) 28%, transparent); border-top-color: var(--fg); animation: ds-spin .6s linear infinite; }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+
+/* ── Barre du haut ───────────────────────────────────────────────────────── */
+.topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 16px; padding: 10px 16px;
+  background: var(--topbar); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.topbar .brand { font-size: 17px; font-weight: 700; letter-spacing: .5px; color: var(--fg); }
+.topbar .brand:hover { text-decoration: none; }
+.topbar nav { display: flex; gap: 4px; flex: 1; }
+.topbar nav a { padding: 5px 10px; border-radius: 6px; color: var(--muted); white-space: nowrap; }
+.topbar nav a:hover { background: var(--bg3); color: var(--fg); text-decoration: none; }
+.topbar nav a.on, .topbar nav a.active { background: var(--accent); color: var(--accent-fg); }
+
+/* ── Surfaces ────────────────────────────────────────────────────────────── */
+.page { max-width: 1600px; margin: 0 auto; padding: 14px 16px 40px; }
+.card { background: var(--bg2); border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; margin: 0 0 14px; }
+.section-title { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+.scroll { overflow-x: auto; }
+
+/* ── Tableaux ────────────────────────────────────────────────────────────── */
+table.tbl { width: 100%; border-collapse: collapse; }
+table.tbl th, table.tbl td { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.tbl th { color: var(--muted); font-weight: 500; font-size: 12px; }
+table.tbl tr:last-child td { border-bottom: 0; }
+
+/* ── Pastilles ───────────────────────────────────────────────────────────── */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 5px 12px; border-radius: 999px;
+  background: var(--bg3); border: 1px solid var(--line); color: var(--fg); cursor: pointer; }
+.chip.on { background: var(--accent-soft); border-color: var(--accent-line); }
+/* État : .badge.ok / .warn / .err / .info / .off (ou --st pour une autre couleur). */
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle;
+  --st: var(--muted); color: var(--st); background: color-mix(in srgb, var(--st) 15%, transparent); }
+.badge.ok { --st: var(--green); } .badge.warn { --st: var(--gold); } .badge.err { --st: var(--red); }
+.badge.info { --st: var(--blue); } .badge.accent { --st: var(--accent); } .badge.off { --st: var(--muted); }
+.note { padding: 8px 12px; border-radius: 8px; border-left: 3px solid var(--st, var(--accent));
+  background: color-mix(in srgb, var(--st, var(--accent)) 10%, transparent); }
+.note.ok { --st: var(--green); } .note.warn { --st: var(--gold); } .note.err { --st: var(--red); }
+
+/* ── Superpositions ──────────────────────────────────────────────────────── */
+.overlay { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 3vh 2vw;
+  background: rgba(0, 0, 0, .66); backdrop-filter: blur(7px); }
+.modal { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 16px 18px;
+  width: min(660px, 100%); max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
+.toast-host { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 99; display: flex; flex-direction: column; gap: 6px; }
+.toast { background: var(--bg3); border: 1px solid var(--line); color: var(--fg); padding: 8px 14px; border-radius: 8px;
+  box-shadow: var(--shadow); max-width: min(560px, 90vw); }
+.toast.err { border-color: var(--red); }
+/* Barre d'action flottante en bas (sélection…). */
+.actionbar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 70; display: flex; align-items: center; gap: 10px;
+  width: max-content; max-width: calc(100vw - 24px); padding: 8px 10px; background: var(--bg2); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.actionbar[hidden] { display: none; }
+
+/* ── Connexion ───────────────────────────────────────────────────────────── */
+.login { display: grid; place-items: center; min-height: 100vh; padding: 16px; }
+.login-card { width: 100%; max-width: 340px; display: grid; gap: 10px; background: var(--bg2); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); padding: 22px; }
+.login-card h1 { margin: 0; }
+.login-card input, .login-card button { padding: 9px 11px; }
+
+@media (max-width: 760px) {
+  .topbar { gap: 8px; padding: 8px 10px; }
+  .topbar nav a { padding: 5px 7px; }
+  .page { padding: 10px 10px 40px; }
+  .actionbar { left: 10px; right: 10px; transform: none; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
