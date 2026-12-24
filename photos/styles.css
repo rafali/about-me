@@ -66,6 +66,10 @@ h1 {
     object-fit: cover;
 }
 
+.photo img.waiting {
+    aspect-ratio: 4 / 5;
+}
+
 .video::after {
     content: '▶';
     position: absolute;

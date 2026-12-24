@@ -37,7 +37,7 @@ function displayPhotos(mediaItems) {
         }
         if (media.location_url) {
             const img = document.createElement('img');
-            img.src = media.location_url[0];
+            lazy(img, media.location_url[0]);
             const photoDiv = document.createElement('div');
             photoDiv.className = 'photo';
             photoDiv.appendChild(img);
@@ -56,13 +56,24 @@ function displayPhotos(mediaItems) {
     });
 }
 
+// Loaded only when it comes near the screen. Until then it keeps the room of a photo (`waiting`):
+// empty, it had no height, so dozens of pictures counted as "near" and were all downloaded at once.
+function lazy(img, src) {
+    img.loading = 'lazy';
+    img.className = 'waiting';
+    const done = () => img.classList.remove('waiting');
+    img.addEventListener('load', done, {once: true});
+    img.addEventListener('error', done, {once: true});
+    img.src = src;
+}
+
 function createPhotoDiv(media) {
     const photoDiv = document.createElement('div');
     photoDiv.className = 'photo';
 
     const img = document.createElement('img');
     if (media.media_type === 'VIDEO') {
-        img.src = media.thumbnail_url;
+        lazy(img, media.thumbnail_url);
         photoDiv.classList.add('video');
         const video = document.createElement('video');
         photoDiv.addEventListener('mouseover', () => {
@@ -78,10 +89,8 @@ function createPhotoDiv(media) {
 
 
     } else {
-        img.src = media.media_url;
+        lazy(img, media.media_url);
     }
-
-    img.loading = "lazy"
 
     img.alt = media.caption || 'Instagram Photo';
     photoDiv.appendChild(img);
